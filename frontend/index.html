@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos | Cadastro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="conteudo">
+      <strong class="marca">Estoque na Nuvem</strong>
+      <nav>
+        <a href="index.html" aria-current="page">Produtos</a>
+        <a href="consulta.html">Consultar por ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo duas-colunas">
+    <section class="cartao">
+      <h1 id="titulo-form">Novo produto</h1>
+      <form id="form-produto">
+        <label for="nome">Nome</label>
+        <input id="nome" maxlength="100" required>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" rows="3" maxlength="500"></textarea>
+
+        <label for="preco">Preço (R$)</label>
+        <input id="preco" type="number" min="0" max="99999999" step="0.01" required>
+
+        <div class="botoes">
+          <button type="submit" id="botao-salvar">Cadastrar</button>
+          <button type="button" id="botao-cancelar" class="secundario" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <div class="topo-lista">
+        <h2>Produtos cadastrados</h2>
+        <span id="total"></span>
+      </div>
+      <p id="aviso" class="aviso" role="status" hidden></p>
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Preço</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+      <p id="vazio" class="vazio" hidden>Nenhum produto cadastrado.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="produtos.js"></script>
+</body>
+</html>

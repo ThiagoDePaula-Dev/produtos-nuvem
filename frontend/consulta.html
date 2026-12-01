@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos | Consulta por ID</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="conteudo">
+      <strong class="marca">Estoque na Nuvem</strong>
+      <nav>
+        <a href="index.html">Produtos</a>
+        <a href="consulta.html" aria-current="page">Consultar por ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo estreito">
+    <section class="cartao">
+      <h1>Consultar produto</h1>
+      <form id="form-consulta">
+        <label for="id">ID do produto</label>
+        <div class="busca">
+          <input id="id" type="number" min="1" step="1" required autofocus>
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+      <p id="aviso" class="aviso" role="status" hidden></p>
+      <dl id="resultado" hidden>
+        <dt>ID</dt><dd id="r-id"></dd>
+        <dt>Nome</dt><dd id="r-nome"></dd>
+        <dt>Descrição</dt><dd id="r-descricao"></dd>
+        <dt>Preço</dt><dd id="r-preco" class="preco"></dd>
+      </dl>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="consulta.js"></script>
+</body>
+</html>
